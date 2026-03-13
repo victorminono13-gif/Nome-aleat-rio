@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Gerador de Nomes (Estilo Re:Zero)</title>
+<style>
+body{
+    background:#0f0f14;
+    color:#ffffff;
+    font-family:Arial, Helvetica, sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:100vh;
+    margin:0;
+}
+
+.container{
+    text-align:center;
+    background:#1c1c26;
+    padding:40px;
+    border-radius:12px;
+    box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+#nome{
+    font-size:28px;
+    margin:20px 0;
+    letter-spacing:1px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    background:#6a5acd;
+    color:white;
+    transition:0.2s;
+}
+
+button:hover{
+    background:#7d6cff;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Gerador de Nomes</h1>
+<div id="nome">Clique para gerar</div>
+<button onclick="gerarNome()">Gerar Nome</button>
+</div>
+
+<script>
+
+const inicio = [
+"Sub","Emi","Rei","Ana","Pris","Ros","Fel","Gar","Wil","Sat","Echi","Ty","Min",
+"Car","Sek","Vol","Sha","Pet","Ram","Rem","Rein","Juli","Crus","Beat","Oto",
+"Fla","Al","Reg","Pan","Hec","Lou","Roy","Lye"
+];
+
+const meio = [
+"a","e","i","o","u","ae","ia","io","ei","oa","ua","ri","ra","lo","na","mi",
+"shi","ka","ta","va","re","ze","li","no","ra","sa"
+];
+
+const fim = [
+"ra","lia","nus","dell","ria","mir","vian","tus","ria","vell","na","ris",
+"mond","dric","lia","ron","tiel","vra","dora","cius","viel","nix","dor",
+"ther","viel","mond","zar"
+];
+
+const sobrenome1 = [
+"Math","Ast","Cor","Arg","Kar","Hos","Wel","Pearl","Bari","Lugu","Cont",
+"Bate","Emer","Gran","Por","Tinsel","Suw","Baum","Meyer","Bil","Shima"
+];
+
+const sobrenome2 = [
+"ers","rea","neas","yle","sten","hin","kin","baton","ielle","nica",
+"Conti","kaitos","alda","hiert","route","swen","mann","ma","lia",
+"vra","dell"
+];
+
+function rand(arr){
+    return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function gerarNome(){
+
+    let nome =
+        rand(inicio) +
+        rand(meio) +
+        rand(fim);
+
+    let sobrenome =
+        rand(sobrenome1) +
+        rand(sobrenome2);
+
+    document.getElementById("nome").innerText =
+        nome + " " + sobrenome;
+}
+
+</script>
+
+</body>
+</html>
